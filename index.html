@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Birthday Card</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page controllers (radio inputs) -->
+  <input type="radio" name="page" id="p-envelope" checked hidden>
+  <input type="radio" name="page" id="p-camera" hidden>
+  <input type="radio" name="page" id="p-balloons" hidden>
+  <input type="radio" name="page" id="p-frames" hidden>
+  <input type="radio" name="page" id="p-cake" hidden>
+
+  <!-- Envelope-specific open stamp toggle -->
+  <input type="checkbox" id="stamp-open" hidden>
+
+  <!-- Uno reverse card toggle -->
+  <input type="checkbox" id="reverse-flip" hidden>
+
+  <!-- Cake piece toggle -->
+  <input type="checkbox" id="cake-piece" hidden>
+
+  <main class="stage">
+    <!-- Page: Envelope -->
+    <section class="page page-envelope" aria-label="Envelope">
+      <div class="envelope-wrap">
+        <div class="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- flap: will open when #stamp-open checked -->
+          <label class="envelope-flap" for="stamp-open" title="Click the stamp to open">
+            <span class="melted-candle">
+              <span class="wax"></span>
+              <span class="stamp">✶</span>
+            </span>
+          </label>
+
+          <div class="letter-content">
+            <!-- when opened, show button to go to camera page -->
+            <h2>Open for a surprise</h2>
+            <label for="p-camera" class="enter-btn" role="button">Open Card</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page: Camera template -->
+    <section class="page page-camera" aria-label="Camera">
+      <div class="camera-card">
+        <div class="camera-top">
+          <div class="left-note">Wishing you joy, love & laughter</div>
+          <div class="right-bow">🎀</div>
+        </div>
+
+        <div class="camera-body">
+          <div class="camera-frame">
+            <!-- Replace the background-image in CSS or insert an <img> here -->
+            <div class="photo photo-1" title="Replace with your photo">
+              <span class="add-text">Add photo (photo1.jpg)</span>
+            </div>
+            <div class="lens"></div>
+          </div>
+        </div>
+
+        <div class="camera-footer">
+          <h1 class="happy">HAPPY BIRTHDAY</h1>
+          <label for="p-balloons" class="arrow-btn" title="Next page">➜</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page: Balloons with photo and press button -->
+    <section class="page page-balloons" aria-label="Balloons">
+      <div class="balloon-page">
+        <div class="top-left-note">Little moments, big memories</div>
+
+        <div class="photo-big">
+          <div class="photo photo-2"><span class="add-text">Add photo (photo2.jpg)</span></div>
+        </div>
+
+        <div class="cutouts">
+          <div class="cartoon-heart">💕</div>
+          <div class="cartoon-smile">😊</div>
+        </div>
+
+        <div class="balloons">
+          <span class="balloon b1"></span>
+          <span class="balloon b2"></span>
+          <span class="balloon b3"></span>
+        </div>
+
+        <label for="p-frames" class="press-btn">press</label>
+      </div>
+    </section>
+
+    <!-- Page: Scattered frames + UNO reverse -->
+    <section class="page page-frames" aria-label="Frames">
+      <div class="frames-stage">
+        <div class="frames-grid">
+          <div class="frame f1"><div class="photo photo-3"><span class="add-text">photo3.jpg</span></div></div>
+          <div class="frame f2"><div class="photo photo-4"><span class="add-text">photo4.jpg</span></div></div>
+          <div class="frame f3"><div class="photo photo-5"><span class="add-text">photo5.jpg</span></div></div>
+          <div class="frame f4"><div class="photo photo-6"><span class="add-text">photo6.jpg</span></div></div>
+          <div class="frame f5"><div class="photo photo-7"><span class="add-text">photo7.jpg</span></div></div>
+        </div>
+
+        <!-- UNO reverse card - clicking label toggles #reverse-flip -->
+        <label for="reverse-flip" class="uno-card" title="Click to flip UNO reverse">
+          <div class="uno-front">UNO</div>
+          <div class="uno-back">↺ REVERSE</div>
+        </label>
+
+        <!-- when flipped, show button to go to cake -->
+        <div class="after-flip">
+          <label for="p-cake" class="to-cake">Next</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page: Cake with removable piece & message square -->
+    <section class="page page-cake" aria-label="Cake">
+      <div class="make-wish">
+        <div class="wish-text">Make a wish</div>
+
+        <div class="cake-area">
+          <div class="cake">
+            <div class="cake-layer top"></div>
+            <div class="cake-layer mid"></div>
+            <div class="cake-layer base"></div>
+
+            <!-- cake piece: clicking label toggles #cake-piece -->
+            <div class="cake-piece-wrap">
+              <label for="cake-piece" class="cake-piece" title="Click the piece">
+                <div class="slice"></div>
+              </label>
+            </div>
+          </div>
+
+          <div class="reveal-square">
+            <div class="info-box">
+              <h3>About the birthday star</h3>
+              <p>[Write a personal message about the person here — replace text]</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="end-actions">
+          <label for="p-envelope" class="restart">Back to start</label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Helpful comment for the user:
+       Replace .photo elements' backgrounds in CSS with your own images,
+       or replace the <div class="photo"> with <img src="..."> tags if you prefer.
+  -->
+
+</body>
+</html>
